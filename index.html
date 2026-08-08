@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日计划 · 智能日程安排</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">✓</div>
+      <div>
+        <h1>今日计划</h1>
+        <p class="subtitle">整理待办 · 分轻重缓急 · 自动排程</p>
+      </div>
+    </div>
+    <div class="date-controls">
+      <input type="date" id="planDate" class="date-input" title="选择计划日期">
+      <button id="todayBtn" class="btn btn-ghost-light">回到今天</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card input-card">
+    <div class="card-head">
+      <h2>📥 输入今日待办</h2>
+      <button id="sampleBtn" class="btn btn-soft no-print">填入示例</button>
+    </div>
+    <p class="hint">支持自然语言，一行一项，可带上时长、截止时间和轻重缓急关键词，例如“写季度总结 2小时 下午5点前 重要”。</p>
+    <div class="quick-row">
+      <textarea id="quickText" rows="3" class="quick-input"
+        placeholder="写季度总结 2小时 下午5点前 重要&#10;回复客户邮件 30分钟 紧急&#10;健身 1小时&#10;买菜 20分钟"></textarea>
+      <button id="addQuickBtn" class="btn btn-primary">添加待办</button>
+    </div>
+    <details class="detail-form no-print">
+      <summary>＋ 手动添加（可精确设置轻重缓急）</summary>
+      <div class="detail-grid" id="detailForm">
+        <label>任务名称<input id="dTitle" placeholder="例如：写季度总结"></label>
+        <label>预估时长（分钟）<input id="dMinutes" type="number" min="5" max="600" value="30"></label>
+        <label>截止时间<input id="dDeadline" type="time"></label>
+        <label>重要度
+          <select id="dImportance">
+            <option value="1">低</option>
+            <option value="2" selected>中</option>
+            <option value="3">高</option>
+            <option value="4">很高</option>
+          </select>
+        </label>
+        <label>紧急度
+          <select id="dUrgency">
+            <option value="1">不急</option>
+            <option value="2" selected>一般</option>
+            <option value="3">急</option>
+            <option value="4">非常急</option>
+          </select>
+        </label>
+        <label>备注<input id="dNote" placeholder="可选"></label>
+        <button id="addDetailBtn" type="button" class="btn btn-primary">添加到清单</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>🎯 轻重缓急（艾森豪威尔矩阵）</h2>
+      <span class="hint no-print">点击象限可筛选清单</span>
+    </div>
+    <div id="matrixGrid" class="matrix"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>📋 待办清单 <span class="count-badge" id="taskCount">0</span></h2>
+      <div class="card-actions no-print">
+        <button id="clearDoneBtn" class="btn btn-ghost">清空已完成</button>
+        <button id="clearAllBtn" class="btn btn-ghost danger">清空当日</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>任务</th><th>时长</th><th>截止</th><th>重要度</th><th>紧急度</th><th>归类</th><th></th></tr>
+        </thead>
+        <tbody id="taskBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>📈 今日进度</h2>
+      <span id="doneCount" class="count-badge">0/0</span>
+    </div>
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <div id="progressText" class="progress-text"></div>
+  </section>
+
+  <section class="card plan-card">
+    <div class="card-head">
+      <h2>⏰ 自动生成时间表</h2>
+      <button id="generateBtn" class="btn btn-primary no-print">重新排程</button>
+    </div>
+    <div class="plan-settings no-print">
+      <label>开始 <input id="startTime" type="time" value="09:00"></label>
+      <label>结束 <input id="endTime" type="time" value="22:00"></label>
+      <label class="check-label"><input id="autoBreak" type="checkbox" checked> 任务间自动休息</label>
+      <label>休息 <input id="breakMinutes" type="number" min="0" max="60" value="10"> 分钟</label>
+    </div>
+    <div id="planStats" class="plan-stats"></div>
+    <div id="timeline" class="timeline"></div>
+    <div class="plan-actions no-print">
+      <button id="exportBtn" class="btn btn-ghost">导出 Markdown</button>
+      <span class="hint">也可直接 Ctrl+P 打印</span>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer no-print">数据仅保存在浏览器本地（localStorage），不会上传到任何服务器。</footer>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
